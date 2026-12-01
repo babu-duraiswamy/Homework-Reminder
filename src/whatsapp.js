@@ -72,6 +72,11 @@ async function sendText(text) {
   await sendTemplate('homework_status', null, [text]);
 }
 
+// Calendar reminders (schedule.json): plain text, through the school_reminder template.
+async function sendReminder(text) {
+  await sendTemplate('school_reminder', null, [text]);
+}
+
 // What each template must look like for this program to use it.
 const EXPECTED = {
   homework_image: { header: 'IMAGE', vars: 3 },
@@ -79,6 +84,7 @@ const EXPECTED = {
   homework_status: { header: null, vars: 1 },
   circular_image: { header: 'IMAGE', vars: 2 },
   circular_document: { header: 'DOCUMENT', vars: 3 },
+  school_reminder: { header: null, vars: 1 },
 };
 
 // Reads the templates from Meta and explains, in plain words, anything that doesn't match.
@@ -109,4 +115,4 @@ async function checkTemplates() {
   return lines;
 }
 
-module.exports = { sendImage, sendDocument, sendText, checkTemplates, API };
+module.exports = { sendImage, sendDocument, sendText, sendReminder, checkTemplates, API };

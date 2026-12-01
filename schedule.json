@@ -1,0 +1,14 @@
+{
+  "_about": "Calendar items from the school's December 2026 monthly schedule, for Grade 5 (Grades 3-5 column plus all-school dates). Items named for other classes (3A, 3B, 4C ...) are left out. A reminder goes out once, the day before (or on the day). 'rolls' limits an entry to those roll numbers (set REMIND_ROLL in settings, default 15).",
+  "entries": [
+    { "id": "2026-12-04-brainstrain", "date": "2026-12-04", "text": "Brainstrain Quiz Finals." },
+    { "id": "2026-12-05-working-sat", "date": "2026-12-05", "text": "Working Saturday. Timings 8:50 am to 1:10 pm. Please bring lunch (school lunch will also be available)." },
+    { "id": "2026-12-09-ptm", "date": "2026-12-09", "text": "Parent-Teacher Meeting (PTM), 2:40 pm to 3:50 pm.", "rolls": [1, 15] },
+    { "id": "2026-12-10-imo", "date": "2026-12-10", "text": "SOF IMO Olympiad." },
+    { "id": "2026-12-11-bharathi-vizha", "date": "2026-12-11", "text": "Bharathi Vizha." },
+    { "id": "2026-12-12-working-sat", "date": "2026-12-12", "text": "Working Saturday. Timing will be shared later." },
+    { "id": "2026-12-17-ics", "date": "2026-12-17", "text": "SOF ICS Olympiad." },
+    { "id": "2026-12-19-working-sat-annual-day", "date": "2026-12-19", "text": "Working Saturday (timing will be shared later), and Primary Annual Day." },
+    { "id": "2026-12-24-winter-break", "date": "2026-12-24", "text": "Winter break starts and runs to 3 Jan 2027. School reopens on Monday, 4 Jan 2027." }
+  ]
+}

@@ -57,6 +57,12 @@ fill in the content and the sample values → **Submit**.
   `Attachment for the school circular {{1}} published on {{2}}. Original link: {{3}} - a PDF copy is attached.`
 - Samples: `Weekly Menu`, `05-11-2026`, `https://docs.google.com/spreadsheets/d/example`
 
+**Template 6: `school_reminder`** (calendar reminders from `schedule.json`)
+- Header: none
+- Body:
+  `School update: {{1}}`
+- Sample: `Tomorrow (Wed 09-12-2026): Parent-Teacher Meeting (PTM), 2:40 pm to 3:50 pm.`
+
 Approval usually takes minutes, sometimes a few hours. Until a template is approved, those messages
 automatically arrive on Telegram instead. Status shows on the templates page.
 
