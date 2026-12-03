@@ -6,7 +6,7 @@ const readline = require('readline');
 
 const ENV = path.join(__dirname, '..', '.env');
 const API = `https://graph.facebook.com/${process.env.WA_API_VERSION || 'v23.0'}`;
-const TEMPLATES = ['homework_image', 'homework_document', 'homework_status', 'circular_image', 'circular_document', 'school_reminder'];
+const TEMPLATES = ['homework_image', 'homework_document', 'homework_status', 'circular_image', 'circular_document'];
 
 function ask(question, { hidden = false } = {}) {
   return new Promise(resolve => {

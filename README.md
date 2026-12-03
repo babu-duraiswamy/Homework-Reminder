@@ -31,13 +31,6 @@ List them in the settings as `WA_TO="91XXXXXXXXXX,91YYYYYYYYYY"` (10-digit numbe
 Each must be verified on Meta (developers.facebook.com → your app → WhatsApp → "Try it out" → recipient list).
 Every message goes to all of them; if any number fails, a copy goes to Telegram.
 
-## Calendar reminders
-`schedule.json` lists dates from the school's monthly schedule (currently December 2026, Grade 5).
-Each entry goes out once, as a text message ("School update: ..."), the day before it (or on the day).
-Items named for other classes (3A, 4C, ...) are left out. Entries with `"rolls"` apply only to those roll numbers,
-set by `REMIND_ROLL` (default 15). Needs the `school_reminder` WhatsApp template (see WHATSAPP-SETUP.md);
-until it is approved, the reminders come on Telegram. To change dates, edit `schedule.json` and push.
-
 ## Checking by hand
 On GitHub: **Actions → School notifier → Run workflow**. Or on a computer with the folder set up:
 

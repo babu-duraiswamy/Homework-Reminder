@@ -270,7 +270,7 @@ function makeSender() {
       return r;
     }
   };
-  return Object.assign(sender, { sendImage: withFallback('sendImage'), sendDocument: withFallback('sendDocument'), sendText: withFallback('sendText'), sendReminder: withFallback('sendReminder') });
+  return Object.assign(sender, { sendImage: withFallback('sendImage'), sendDocument: withFallback('sendDocument'), sendText: withFallback('sendText') });
 }
 
 function loadState() {
@@ -307,11 +307,9 @@ async function main() {
   const sent = { [date]: new Set(state[date] || []), [yesterday]: new Set(state[yesterday] || []) };
   // The daily summary goes out at most once a day, even if two timers trigger the 8 PM check.
   let summaryDay = state._summary || null;
-  // Calendar reminders (schedule.json) already sent, so each goes out only once.
-  const reminded = new Set(state._reminders || []);
   const saveState = () => {
     if (DRY || manual) return;
-    fs.writeFileSync(STATE, JSON.stringify({ [yesterday]: [...sent[yesterday]], [date]: [...sent[date]], _summary: summaryDay, _reminders: [...reminded] }, null, 2) + '\n');
+    fs.writeFileSync(STATE, JSON.stringify({ [yesterday]: [...sent[yesterday]], [date]: [...sent[date]], _summary: summaryDay }, null, 2) + '\n');
   };
   const doSummary = want.summary && (manual || summaryDay !== date);
   if (want.summary && !doSummary) console.log('(Today\'s summary was already sent - not sending it again.)');
@@ -411,22 +409,6 @@ async function main() {
       }
     }
     if (doSummary && !DRY && !manual) { summaryDay = date; saveState(); }
-
-    // Calendar reminders from schedule.json (text messages, once each, the day before).
-    // Kept in its own try: a problem here is logged and never affects the checks above.
-    if (!DRY && !manual) {
-      try {
-        const { dueReminders } = require('./schedule');
-        for (const r of dueReminders(date, reminded, Number(process.env.REMIND_ROLL || 15))) {
-          await tg.sendReminder(r.text.slice(0, 900));
-          reminded.add(r.id);
-          saveState();
-          console.log(`Reminder sent: ${r.text}`);
-        }
-      } catch (e) {
-        console.log(`Reminders not sent this time: ${String(e.message || e).split('\n')[0]}`);
-      }
-    }
   } catch (err) {
     // Leave clues for the GitHub run page: where it was, what was still loading, and a screenshot.
     if (page) {
