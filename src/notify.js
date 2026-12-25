@@ -66,6 +66,11 @@ function weekdayOf(date) {
   return DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()].slice(0, 3).replace(/^./, c => c.toUpperCase());
 }
 
+// Sortable key: "03-01-2027" -> "20270103"
+const dateKey = d => d.split('-').reverse().join('');
+// Holiday pause: the daily "No homework today" summary is not sent before this date (school reopens 4 Jan 2027).
+const SUMMARY_PAUSED_UNTIL = '03-01-2027';
+
 // "12-11-2026" minus n days -> "11-11-2026"
 function daysBefore(date, n) {
   const [d, m, y] = date.split('-').map(Number);
@@ -384,8 +389,10 @@ async function main() {
     const dm = d => d.slice(0, 5); // "13-11-2026" -> "13-11"
     const circToday = manual ? found.circular.todays.length : [...sent[date]].filter(k => k.startsWith('circular:')).length;
     const lateText = hw.late.length ? `posted late yesterday (${dm(yesterday)}): ${hwList(hw.late)}` : '';
+    // School holidays: no "No homework today" summary before SUMMARY_PAUSED_UNTIL. Homework and circulars still go out.
+    const pausedNoHw = doSummary && !manual && !hw.todays.length && dateKey(date) < dateKey(SUMMARY_PAUSED_UNTIL);
     let status = null;
-    if (doSummary) {
+    if (doSummary && !pausedNoHw) {
       status = `${manual ? '📅' : '✅'} ${weekdayOf(date)} ${dm(date)}${manual ? ' (manual check)' : ''}: ` +
         (hw.todays.length ? `Homework today (${hw.todays.length}) - ${hwList(hw.todays)}.` : 'No homework today.') +
         (circToday ? ` Circulars today: ${circToday}.` : '') +
